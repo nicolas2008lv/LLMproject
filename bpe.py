@@ -18,7 +18,7 @@ with open(selected_file, "r") as f:
     raw_text = f.read()
 print("Total number of characters:", len(raw_text))
 
-# Tokenization using tiktoken and the same model as GPT-4o-mini.
+# Tokenization using tiktoken and the same model as GPT-2
 encoding = tiktoken.encoding_for_model("gpt2")
 ids = encoding.encode(raw_text)
 
