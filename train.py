@@ -83,7 +83,7 @@ class SelfAttentionHead(nn.Module):
         q = self.query(x)  # (B, T, head_size)
         
         # Compute attention scores (affinities)
-        wei = q @ k.transpose(-2, -1) * (C ** -0.5) # (B, T, T)
+        wei = q @ k.transpose(-2, -1) * (N_EMBD // N_HEAD) # (B, T, T)
         # Prevent the model from looking into the future (causal mask)
         wei = wei.masked_fill(self.tril[:T, :T] == 0, float('-inf'))
         wei = F.softmax(wei, dim=-1)
@@ -136,7 +136,7 @@ class LanguageModel(nn.Module):
         self.ln_f = nn.LayerNorm(N_EMBD)
         self.lm_head = nn.Linear(N_EMBD, VOCAB_SIZE)
 
-    def forward(self, sidx, targets=None):
+    def forward(self, idx, targets=None):
         B, T = idx.shape
         tok_emb = self.token_embedding_table(idx) # (B, T, N_EMBD)
         pos_emb = self.position_embedding_table(torch.arange(T, device=DEVICE)) # (T, N_EMBD)
