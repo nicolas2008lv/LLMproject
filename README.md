@@ -1,5 +1,10 @@
 # GPT-engineering
 
+
+ ⚠️❗**WORK IN PROGRESS** ⚠️❗
+
+NOTICE: There are many problems with this repo, but they are in the process of being improved. Thank you for your understanding!
+#
 A compact PyTorch implementation for learning how a decoder-only transformer is trained and used for text generation. The project implements:
 
 - GPT-2-compatible byte-pair encoding
